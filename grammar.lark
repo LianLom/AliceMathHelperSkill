@@ -1,0 +1,27 @@
+%declare _ADD _SUB _MUL _DIV _SPOWER _POWER _FRAC _FRACNUM _FRACDENOM _REL _STOP _SBRACKET _CONST _VAR
+%declare ADD SUB MUL DIV SPOWER POWER FRAC FRACNUM FRACDENOM REL STOP SBRACKET CONST VAR
+
+formula: expr (REL expr)?
+?expr: term
+    | expr _ADD term -> add
+    | expr _SUB term -> sub
+
+?term: atomar
+    | term _MUL atomar -> mul
+    | term _DIV atomar -> div
+
+?atomar: power | prim
+
+?power: prim SPOWER -> simple_power
+    | prim _POWER expr _STOP -> complex_power
+
+?prim: VAR
+    | CONST
+    | _SUB VAR -> neg
+    | _SUB CONST -> neg
+    | _SBRACKET expr _STOP -> in_brackets
+    | frac
+
+frac: _FRAC _FRACNUM fracnum _FRACDENOM fracdenom _STOP
+fracnum: expr
+fracdenom: expr
